@@ -1,0 +1,83 @@
+FirstName,LastName,Department,JobTitle,Office,Enabled,IsLinuxAdmin
+Arber,Hoti,IT,System Administrator,Prishtine,True,True
+Blerta,Bytyqi,IT,Network Engineer,Prishtine,True,True
+Driton,Pacolli,IT,Security Analyst,Prishtine,True,False
+Era,Morina,IT,Helpdesk Lead,Prishtine,True,False
+Gentian,Rexhepi,IT,Systems Engineer,Gjakove,True,False
+Hana,Sylejmani,IT,Cloud Engineer,Prishtine,True,False
+Ismet,Demukaj,IT,Database Administrator,Prishtine,True,False
+Jona,Krasniqi,IT,DevOps Engineer,Prishtine,True,False
+Krenare,Zeka,IT,IT Support Specialist,Prizren,True,False
+Lirim,Gashi,IT,Network Administrator,Prishtine,True,False
+Mirela,Hoxha,IT,Systems Administrator,Gjakove,True,False
+Nderim,Ismaili,IT,Security Engineer,Prishtine,True,False
+Ola,Salihu,IT,IT Manager,Prishtine,True,False
+Petrit,Meta,IT,Virtualization Engineer,Prishtine,True,False
+Qendresa,Berisha,IT,Service Desk Agent,Prishtine,True,False
+Rron,Baili,IT,Systems Engineer,Prishtine,True,False
+Saranda,Aliu,IT,Junior Administrator,Prizren,True,False
+Taulant,Miftari,IT,Infrastructure Lead,Prishtine,True,False
+Violeta,Ramadani,IT,IT Coordinator,Prishtine,True,False
+Ardian,Beqiri,CallCenter,Call Center Agent,Prishtine,True,False
+Blerina,Caplja,CallCenter,Call Center Agent,Prishtine,True,False
+Ciprian,Leka,CallCenter,Team Leader,Prishtine,True,False
+Diana,Hyseni,CallCenter,Call Center Agent,Gjakove,True,False
+Elton,Bushaj,CallCenter,Call Center Agent,Prishtine,True,False
+Fjolla,Marku,CallCenter,Call Center Agent,Prishtine,True,False
+Gert,Shala,CallCenter,Quality Analyst,Prishtine,True,False
+Hera,Dervishi,CallCenter,Call Center Agent,Prishtine,True,False
+Ilir,Bunjaku,CallCenter,Call Center Agent,Prizren,True,False
+Jeta,Mehmeti,CallCenter,Call Center Agent,Prishtine,True,False
+Klumste,Dula,CallCenter,Call Center Agent,Prishtine,True,False
+Luljeta,Zeqiri,CallCenter,Call Center Agent,Prishtine,True,False
+Mergim,Abazi,CallCenter,Call Center Agent,Prishtine,True,False
+Nora,Hajdari,CallCenter,Call Center Agent,Gjakove,True,False
+Oltjon,Maloku,CallCenter,Call Center Agent,Prishtine,True,False
+Platora,Gashi,CallCenter,Call Center Agent,Prishtine,True,False
+Rina,Berxolli,CallCenter,Call Center Agent,Prishtine,True,False
+Sokol,Nushi,CallCenter,Call Center Supervisor,Prishtine,True,False
+Teuta,Rama,CallCenter,Call Center Agent,Prishtine,True,False
+Uran,Bajrami,CallCenter,Call Center Agent,Prishtine,True,False
+Valbona,Morina,CallCenter,Call Center Agent,Prishtine,True,False
+Welton,Dervishi,CallCenter,Call Center Agent,Prizren,True,False
+Xhulia,Kelmendi,CallCenter,Call Center Agent,Prishtine,True,False
+Ylber,Rugova,CallCenter,Call Center Agent,Prishtine,True,False
+Zana,Avdyli,CallCenter,Call Center Agent,Prishtine,True,False
+Adem,Sylejmani,Finance,Financial Analyst,Prishtine,True,False
+Blerina,Gashi,Finance,Accountant,Prishtine,True,False
+Cenk,Syzmani,Finance,Finance Manager,Prishtine,True,False
+Dren,Bytyqi,Finance,Auditor,Prishtine,True,False
+Ema,Krasniqi,Finance,Billing Specialist,Prishtine,True,False
+Faton,Berisha,Finance,Financial Controller,Prishtine,True,False
+Gentiana,Morina,Finance,Payroll Officer,Prishtine,True,False
+Hekuran,Dervishi,Finance,Treasury Analyst,Prishtine,True,False
+Irena,Saliu,Finance,Accountant,Prishtine,True,False
+Jeton,Bajrami,Finance,Finance Analyst,Prishtine,True,False
+Kaltrina,Miftari,Finance,Internal Auditor,Prishtine,True,False
+Liridon,Gashi,Finance,Accounting Manager,Prishtine,True,False
+Mimoza,Hyseni,Finance,Billing Coordinator,Prishtine,True,False
+Naim,Berxolli,Finance,Financial Analyst,Prizren,True,False
+Oltion,Ramadani,Finance,Tax Specialist,Prishtine,True,False
+Pera,Leka,Finance,Finance Intern,Prishtine,True,False
+Qazim,Dervishi,Finance,Senior Accountant,Prishtine,True,False
+Rukije,Morina,Finance,Finance Assistant,Prishtine,True,False
+Sabri,Bushaj,Finance,Financial Planner,Prishtine,True,False
+Teuta,Hoxha,Finance,Accounts Payable,Prishtine,True,False
+Valon,Sylejmani,NetworkOps,Network Engineer,Prishtine,True,False
+Wera,Berisha,NetworkOps,NOC Engineer,Prishtine,True,False
+Xhimi,Gashi,NetworkOps,Field Technician,Prishtine,True,False
+Ymer,Dervishi,NetworkOps,Transport Engineer,Prishtine,True,False
+Zemren,Bytyqi,NetworkOps,OSS Engineer,Prishtine,True,False
+Alma,Krasniqi,NetworkOps,Network Analyst,Prishtine,True,False
+Bujar,Salihu,NetworkOps,RAN Optimization,Prishtine,True,False
+Clirim,Hajdari,NetworkOps,Core Network Engineer,Prishtine,True,False
+Drita,Mefti,NetworkOps,NOC Shift Lead,Prishtine,True,False
+Ermal,Bunjaku,NetworkOps,IP Engineer,Prishtine,True,False
+Fjolla,Dula,NetworkOps,Transmission Planner,Prishtine,True,False
+Gëzim,Rugova,NetworkOps,OSS Administrator,Prishtine,True,False
+Hava,Miftari,NetworkOps,Network Operations Manager,Prishtine,True,False
+Igli,Berxolli,NetworkOps,Field Operations,Prishtine,True,False
+Jorida,Aliu,NetworkOps,RAN Engineer,Prishtine,True,False
+Kreshnik,Sylejmani,NetworkOps,Core Planning,Prishtine,True,False
+Labinot,Ismaili,NetworkOps,Transport Planner,Prishtine,True,False
+Maja,Dervishi,NetworkOps,NOC Engineer,Prizren,True,False
