@@ -180,7 +180,7 @@ if ($Phase -eq 'Failover') {
         if ($help -contains 'ServerRole') { $params['ServerRole'] = 'Active' }
         elseif ($help -contains 'ServerMode') { $params['ServerMode'] = 'Active' }
         elseif ($help -contains 'Role') { $params['Role'] = 'Active' }
-        # ReservePercent 5 = default hot standby reserve; increase to 20-30% for faster failover or use load balancing
+        # ReservePercent 5 = default hot standby reserve; limits new client capacity before full takeover (not renewal delays)
         if ($help -contains 'ReservePercent') { $params['ReservePercent'] = 5 }
 
         $sec = Read-Host 'Failover shared secret' -AsSecureString
