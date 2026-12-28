@@ -93,6 +93,12 @@ With DC02 shut down, restarting DHCP on DC01 left failover in `Startup`, and the
 
 ![DC02 crash](../evidence/19_dc02_crash.png)
 
+## Documentation
+
+- [Zabbix Security](Zabbix_Security.md) - Web UI password, TLS, and PSK configuration
+- [DC02 Recovery](DC02_Recovery.md) - Procedure for recovering a crashed domain controller
+- [Firewall Matrix](firewall_matrix.md) - EDGE01 nftables rules and proposed DC host firewall rules
+
 ## What I learned
 
 - A script that passes a syntax check can still fail on a live system.
