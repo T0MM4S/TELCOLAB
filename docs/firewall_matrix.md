@@ -42,7 +42,7 @@ agents are active-only, so no inbound 10050 is needed anywhere.
 | 1 | IT → SRV 10.10.10.0/24 | any | accept | — | full AD/admin path |
 | 2 | OPS → SRV | UDP 53,67,123,88,464 + TCP 53,88,135,389,445,636,3268,3269 + UDP 389 + TCP+UDP RPC | accept | — | domain join/auth/GPO only |
 | 3 | IT/OPS → SRV .11/.12 | UDP 67 | accept | — | unicast DHCP lease renewals |
-| 4 | OPS → SRV | TCP 22,80,443,3389,5985,5986,10050,10051 | **deny** | `fw-ops-srv-mgmt` | call-center can't RDP/SSH/WMI/Zabbix DCs |
+| 4 | OPS → SRV | TCP 22,80,443,3389,5985,5986,10050,10051 | **deny** | `fw-ops-srv-mgmt` | call-center can't RDP/SSH/WinRM/Zabbix DCs (WMI/RPC allowed per row 2) |
 | 5 | OPS → WAN | any | **deny** | `fw-ops-wan` | locked-down segment, no internet |
 | 6 | OPS → IT | any | **deny** | `fw-ops-it` | lateral isolation |
 | 7 | SRV → WAN | TCP 80,443; UDP 53,123; to 1.1.1.1/8.8.8.8 | accept | — | updates/repos/NTP |
@@ -77,3 +77,39 @@ IT/OPS (discover is 0.0.0.0), UDP 67 from .11/.12 on SRV.
 - `GPO-Sec-Firewall-DC`: ICMPv4 echo from 10.10.0.0/16 via GPO (domain-managed)
 - Zabbix agent2 on DCs runs **active checks only** (`ServerActive=10.10.10.1`,
   no `Server=` line, no `StartAgents`) → no inbound 10050 needed.
+
+## Proposed DC host firewall rules (OPS WMI/RPC restriction)
+
+The forward chain allows OPS → SRV TCP 135, 445, 49152-65535 (RPC) for domain
+join and GPO processing. To restrict WMI specifically while preserving AD
+functionality, add these Windows Firewall rules on DC01/DC02:
+
+```powershell
+# Block WMI (TCP 135) from OPS subnet, allow from IT and SRV
+New-NetFirewallRule -DisplayName 'TelcoLab-Block-WMI-OPS' `
+    -Direction Inbound -Action Block -Protocol TCP -LocalPort 135 `
+    -RemoteAddress 10.10.30.0/24 `
+    -Profile Domain
+
+# Allow WMI from IT subnet (admin access)
+New-NetFirewallRule -DisplayName 'TelcoLab-Allow-WMI-IT' `
+    -Direction Inbound -Action Allow -Protocol TCP -LocalPort 135 `
+    -RemoteAddress 10.10.20.0/24 `
+    -Profile Domain
+
+# Block RPC dynamic ports from OPS (49152-65535), allow AD-required RPC
+New-NetFirewallRule -DisplayName 'TelcoLab-Block-RPC-OPS' `
+    -Direction Inbound -Action Block -Protocol TCP -LocalPort 49152-65535 `
+    -RemoteAddress 10.10.30.0/24 `
+    -Profile Domain
+
+# Allow RPC from IT subnet
+New-NetFirewallRule -DisplayName 'TelcoLab-Allow-RPC-IT' `
+    -Direction Inbound -Action Allow -Protocol TCP -LocalPort 49152-65535 `
+    -RemoteAddress 10.10.20.0/24 `
+    -Profile Domain
+```
+
+These rules preserve domain join, GPO processing, and DNS/DHCP while
+preventing OPS clients from using WMI/RPC for lateral movement. Deploy via
+GPO or the DC bootstrap scripts.
