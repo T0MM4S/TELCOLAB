@@ -1,0 +1,4 @@
+"Severity","Time","Recovery time","Status","Host","Problem","Duration","Ack","Actions","Tags"
+"Average","2026-12-27 11:07:56 AM","","PROBLEM","DC02","Windows: ""DHCPServer"" (DHCP Server) is not running (startup type automatic)","-22h 7m 49s","No","","class: os, component: system, name: DHCP Server, scope: notice, service: DHCPServer, target: windows"
+"Average","2026-12-27 11:07:48 AM","","PROBLEM","DC02","Windows: ""AppXSvc"" (AppX Deployment Service (AppXSVC)) is not running (startup type automatic)","-22h 7m 41s","No","","class: os, component: system, name: AppX Deployment Service (AppXSVC), scope: notice, service: AppXSvc, target: windows"
+"Average","2026-12-27 11:06:51 AM","","PROBLEM","DC01","Windows: ""AppXSvc"" (AppX Deployment Service (AppXSVC)) is not running (startup type automatic)","-22h 6m 44s","No","","class: os, component: system, name: AppX Deployment Service (AppXSVC), scope: notice, service: AppXSvc, target: windows"
