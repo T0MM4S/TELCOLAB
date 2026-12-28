@@ -68,7 +68,7 @@ id adm_arber
 ```
 
 **Verify:** client gets a lease from `.12`, `nltest` returns DC02.
-**Target RTO:** ~0 min for DHCP/DNS/auth (hot standby); FSMO roles stay
+**Target RTO:** DHCP/DNS/auth failover is near-instant with hot standby, but the default 5% reserve means lease renewal delays of up to ~5% of lease duration. For faster failover, increase the reserve percentage or configure load balancing. FSMO roles stay
 offline with DC01 — seizure is a documented manual procedure, not exercised
 in the drill. **Snapshots:** roll DC01 and DC02 back together, never one alone.
 
