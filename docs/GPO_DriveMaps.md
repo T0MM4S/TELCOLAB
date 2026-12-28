@@ -37,7 +37,6 @@ once in GPMC:
 After `04_gpo_and_laps.ps1` runs, `Get-GPO -All | ? DisplayName -like 'GPO-*'`
 shows the true total — it includes the four `GPO-Drive-*` links plus:
 `GPO-Sec-WindowsLAPS`, `GPO-Sec-WindowsLAPS-DCs`, `GPO-Sec-Firewall-DC`,
-`GPO-Ops-Lockdown`, `GPO-User-DriveMaps`, `GPO-Audit-Baseline`,
-`GPO-Time-Sync`. There is intentionally **no** `GPO-Sec-PasswordPolicy` —
+`GPO-Ops-Lockdown`, `GPO-User-DriveMaps`, `GPO-Audit-Baseline`. There is intentionally **no** `GPO-Sec-PasswordPolicy` —
 password policy is the default domain policy + `FGPP-Admins` fine-grained
 policy (documented in the script).

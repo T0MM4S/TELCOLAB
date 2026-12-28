@@ -35,7 +35,6 @@ DHCP was then set up in hot standby, with DC01 active.
 
 A PowerShell script created 82 users, the organisational units and role groups. It had several bugs: group and user objects not returned after creation, a text-trimming error and a wrong account name in the file permissions. Permissions were repaired by hand, including a mistake of my own where the IT group ended up on other departments' folders.
 
-![Users created](../evidence/03_user_onboarding.png)
 
 ## 4. Group Policy and LAPS
 
@@ -93,6 +92,12 @@ The account lockout message also appeared during testing.
 With DC02 shut down, restarting DHCP on DC01 left failover in `Startup`, and the client got no address. When DC02 was started again it crashed with a blue screen, apparently because its directory database could not start. The cause was not established. I removed the failover relationships so DC01 could serve alone.
 
 ![DC02 crash](../evidence/19_dc02_crash.png)
+
+## Documentation
+
+- [Zabbix Security](Zabbix_Security.md) - Web UI password, TLS, and PSK configuration
+- [DC02 Recovery](DC02_Recovery.md) - Procedure for recovering a crashed domain controller
+- [Firewall Matrix](firewall_matrix.md) - EDGE01 nftables rules and proposed DC host firewall rules
 
 ## What I learned
 

@@ -10,10 +10,6 @@ Screenshots from the live lab. All users are fictitious. VM clocks were wrong fo
 
 ![Replication with 0 failures (the screen also shows two minor errors)](02_ad_replication.png)
 
-## 82 mock users created
-
-![82 mock users created](03_user_onboarding.png)
-
 ## Time source and GPO list
 
 ![Time source and GPO list](04_gpo_list.png)

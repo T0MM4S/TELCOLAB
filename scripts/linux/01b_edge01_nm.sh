@@ -42,7 +42,7 @@ if [ -z "$SRV_IF" ]; then
   done
   echo "SRV fallback -> $SRV_IF"
 fi
-for v in $WAN_IF $SRV_IF $IT_IF $OPS_IF; do
+for v in "$WAN_IF" "$SRV_IF" "$IT_IF" "$OPS_IF"; do
   [ -n "$v" ] || { echo "FATAL: interface detection failed"; exit 1; }
 done
 
@@ -99,7 +99,8 @@ sysctl net.ipv4.ip_forward
 # 4. nftables - NAT + ACL matrix
 # ---------------------------------------------------------------------------
 log "4. nftables"
-cat > /etc/nftables.conf <<EOF
+tmp=$(mktemp)
+cat > "$tmp" <<EOF
 #!/usr/sbin/nft -f
 flush ruleset
 table inet filter {
@@ -156,7 +157,11 @@ table ip nat {
   }
 }
 EOF
-nft -c -f /etc/nftables.conf && systemctl enable --now nftables
+nft -c -f "$tmp"
+install -m 755 "$tmp" /etc/nftables.conf
+rm -f "$tmp"
+systemctl enable --now nftables
+systemctl reload nftables
 
 # ---------------------------------------------------------------------------
 # 5. chrony - lab NTP server (drop-in, do NOT overwrite chrony.conf)
@@ -176,7 +181,8 @@ if ! grep -qE '^\s*confdir\s+/etc/chrony/conf\.d' /etc/chrony/chrony.conf; then
   echo 'confdir /etc/chrony/conf.d' >> /etc/chrony/chrony.conf
   echo "restored 'confdir /etc/chrony/conf.d' in chrony.conf"
 fi
-systemctl restart chrony && systemctl enable chrony
+systemctl restart chrony
+systemctl enable chrony
 
 # ---------------------------------------------------------------------------
 # 6. dnsmasq - split-horizon DNS forwarder (no DHCP)
@@ -240,7 +246,7 @@ EOF
   systemctl restart isc-dhcp-relay 2>/dev/null || \
     echo "relay idle until DCs exist (expected)"
 else
-  # Fallback: dnsmasq pure-relay. VERIFY-ON-LIVE-OS: dnsmasq relay-only
+  # Fallback: dnsmasq pure-relay. NOTE: dnsmasq relay-only
   # operation still wants a dhcp-range for each relayed subnet on some
   # builds - test with 'dnsmasq --test' after enabling.
   cat >> /etc/dnsmasq.d/telcolab.conf <<EOF
@@ -251,7 +257,8 @@ dhcp-relay=10.10.10.12,10.10.20.1
 dhcp-relay=10.10.10.11,10.10.30.1
 dhcp-relay=10.10.10.12,10.10.30.1
 EOF
-  dnsmasq --test && systemctl restart dnsmasq
+  dnsmasq --test
+systemctl restart dnsmasq
   echo "WARN: using dnsmasq dhcp-relay fallback - VERIFY lease flow on live lab"
 fi
 

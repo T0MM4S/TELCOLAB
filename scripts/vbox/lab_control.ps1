@@ -15,8 +15,12 @@
   -VMs overrides the profile set for any action (no need for -Profile Custom).
   NEVER touches VMs outside the lab list (kali-linux etc. untouched).
 
+  Honors -WhatIf via SupportsShouldProcess: all VM-changing actions are
+  wrapped in $PSCmdlet.ShouldProcess(...).
+
 .EXAMPLE
   .\lab_control.ps1 -Action Start -Profile DCsOnly -Headless
+  .\lab_control.ps1 -Action Start -Profile DCsOnly -WhatIf
   .\lab_control.ps1 -Action Snapshot -Name gate2-dc01-promoted -VMs DC01
   .\lab_control.ps1 -Action Stop -VMs DC02
   .\lab_control.ps1 -Action Stop -VMs DC01 -HardPowerOff   # outage drill only
@@ -98,18 +102,22 @@ switch ($Action) {
         }
         foreach ($v in ($BootOrder | Where-Object { $targets -contains $_ })) {
             $type = if ($Headless) {'--type','headless'} else {'--type','gui'}
-            Write-Host ">> starting $v"
-            VBox (@('startvm',$v) + $type)
+            if ($PSCmdlet.ShouldProcess($v, 'start')) {
+                Write-Host ">> starting $v"
+                VBox (@('startvm',$v) + $type)
+            }
         }
     }
     'Stop' {
         foreach ($v in $targets) {
-            if ($HardPowerOff) {
-                Write-Host ">> poweroff (hard) $v - outage drill only"
-                VBox @('controlvm',$v,'poweroff')
-            } else {
-                Write-Host ">> acpipowerbutton $v"
-                VBox @('controlvm',$v,'acpipowerbutton')
+            $what = if ($HardPowerOff) { 'poweroff (hard) - outage drill only' } else { 'acpipowerbutton' }
+            if ($PSCmdlet.ShouldProcess($v, $what)) {
+                Write-Host ">> $what $v"
+                if ($HardPowerOff) {
+                    VBox @('controlvm',$v,'poweroff')
+                } else {
+                    VBox @('controlvm',$v,'acpipowerbutton')
+                }
             }
         }
     }
@@ -127,22 +135,28 @@ switch ($Action) {
             if ($disk -lt $needBytes -and -not $Force) {
                 throw "$v savestate needs ~$(($needBytes)/1GB) GB free on $drive (have $([math]::Round($disk/1GB,1)) GB). Use -Force to override."
             }
-            Write-Host ">> savestate $v"
-            VBox @('controlvm',$v,'savestate')
+            if ($PSCmdlet.ShouldProcess($v, 'savestate')) {
+                Write-Host ">> savestate $v"
+                VBox @('controlvm',$v,'savestate')
+            }
         }
     }
     'Snapshot' {
         if (-not $Name) { throw '-Name required for Snapshot' }
         foreach ($v in $targets) {
-            Write-Host ">> snapshot $v : $Name"
-            VBox @('snapshot',$v,'take',$Name)
+            if ($PSCmdlet.ShouldProcess($v, "snapshot take $Name")) {
+                Write-Host ">> snapshot $v : $Name"
+                VBox @('snapshot',$v,'take',$Name)
+            }
         }
     }
     'DeleteSnapshot' {
         if (-not $Name) { throw '-Name required for DeleteSnapshot' }
         foreach ($v in $targets) {
-            Write-Host ">> delete snapshot $v : $Name"
-            VBox @('snapshot',$v,'delete',$Name)
+            if ($PSCmdlet.ShouldProcess($v, "snapshot delete $Name")) {
+                Write-Host ">> delete snapshot $v : $Name"
+                VBox @('snapshot',$v,'delete',$Name)
+            }
         }
     }
 }

@@ -177,7 +177,21 @@ if ($Phase -eq 'PostPromote') {
     } catch { Write-Host "DHCP group membership: $($_.Exception.Message)" }
     $dhcpKey = 'HKLM:\SOFTWARE\Microsoft\ServerManager\Roles\12'
     if (-not (Test-Path $dhcpKey)) { New-Item -Path $dhcpKey -Force | Out-Null }
+    # DHCP DNS update credential (prompted, never stored)
+    Write-Step 'DHCP DNS update credential'
+    Write-Host 'NOTE: Create TELCOLAB\dhcp_dns account first with DNS update permissions'
+    $dnsCred = Get-Credential -Message 'Enter TELCOLAB\dhcp_dns credentials for DHCP DNS updates'
+    if ($dnsCred) {
+        Set-DhcpServerDnsCredential -ComputerName $DCIPAddress -Credential $dnsCred
+        Write-Host 'DHCP DNS update credential configured'
+    } else {
+        Write-Warning 'No credential provided - DHCP will use computer account for DNS updates'
+    }
+
+    # DNS name protection (prevent DHCP from registering names owned by other entities)
+    Set-DhcpServerv4DnsSetting -NameProtection $true
     Set-ItemProperty -Path $dhcpKey -Name ConfigurationState -Value 2 -Type DWord
+    Write-Host 'DHCP DNS name protection enabled'
 
     # --- OU tree ---
     Write-Step 'OU hierarchy'

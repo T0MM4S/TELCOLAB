@@ -233,10 +233,11 @@ foreach ($cfg in $shareMap) {
         "${nb}\Domain Admins:(OI)(CI)F"
     )
     if ($cfg.DL) { $principals += "${nb}\$($cfg.DL):(OI)(CI)$($cfg.Right)" }
-    if ($cfg.Dir -eq 'Public') { $principals += "${nb}\Authenticated Users:(OI)(CI)RX" }
+    if ($cfg.Dir -eq 'Public') { $principals += "NT AUTHORITY\Authenticated Users:(OI)(CI)RX" }
     $aclArgs = @($dir, '/inheritance:r')
     foreach ($p in $principals) { $aclArgs += '/grant'; $aclArgs += $p }
     icacls @aclArgs | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "icacls failed for $dir with exit code $LASTEXITCODE" }
 
     $shareName = $cfg.Share
     if (-not (Get-SmbShare -Name $shareName -ErrorAction SilentlyContinue)) {

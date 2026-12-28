@@ -46,7 +46,7 @@ if ($DrillRecycleBin) {
     Write-Host "Deleted $testOU (with child user) - now restoring via Recycle Bin"
 
     # 3. Query deleted objects matching ONLY this test OU
-    $deleted = Get-ADObject -IncludeDeletedObjects -Filter * `
+    $deleted = Get-ADObject -IncludeDeletedObjects -Filter * -Properties LastKnownParent `
         -SearchBase (Get-ADDomain).DeletedObjectsContainer -ErrorAction SilentlyContinue |
         Where-Object {
             $_.LastKnownParent -like "*OU=$DeletedOUName*" -or
@@ -65,7 +65,7 @@ if ($DrillRecycleBin) {
         } catch { Write-Warning "  restore failed for $($obj.Name): $($_.Exception.Message)" }
     }
     # Re-query: children may only become restorable after parents return
-    $deleted2 = Get-ADObject -IncludeDeletedObjects -Filter * `
+    $deleted2 = Get-ADObject -IncludeDeletedObjects -Filter * -Properties LastKnownParent `
         -SearchBase (Get-ADDomain).DeletedObjectsContainer -ErrorAction SilentlyContinue |
         Where-Object {
             $_.LastKnownParent -like "*OU=$DeletedOUName*" -or
@@ -103,8 +103,9 @@ if (-not (Get-WindowsFeature -Name Windows-Server-Backup).Installed) {
 
 Write-Step 'wbadmin system state backup'
 & wbadmin start systemstatebackup -backupTarget:$BackupTarget -quiet
-Write-Host "wbadmin exit: $LASTEXITCODE"
-
+$backupExit = $LASTEXITCODE
+Write-Host "wbadmin exit: $backupExit"
+if ($backupExit -ne 0) { throw "wbadmin systemstatebackup failed with exit code $backupExit" }
 Write-Step 'Verify catalog'
 & wbadmin get versions -backupTarget:$BackupTarget | Select-Object -Last 10
 

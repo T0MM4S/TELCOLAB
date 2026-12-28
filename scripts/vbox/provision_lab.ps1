@@ -10,7 +10,7 @@
   Lab design: 3 x intnet (srv/it/ops) + NAT only on EDGE01 nic1.
   Stay on ONE VirtualBox minor version - 7.1 and 7.2 saved states and
   snapshots are incompatible; do not upgrade mid-build.
-  All guests: 2048 MB RAM (user decision; bump WIN-CL01 to 4096 if it thrashes).
+  All guests: 2048 MB RAM (tune per workload; bump WIN-CL01 to 4096 if it thrashes).
 
 .PARAMETER LabRoot
   Root folder for the lab. Default: <script>\..\.. i.e. TelcoLab\
@@ -23,7 +23,7 @@
   Print the VBoxManage commands without executing.
 
 .EXAMPLE
-  .\provision_lab.ps1 -LabRoot C:\Users\SettingsPC\Desktop\SysAdmin\TelcoLab
+  .\provision_lab.ps1 -LabRoot C:\TelcoLab
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
@@ -56,10 +56,10 @@ $Specs = @(
         EFI       = $false
         TPM       = $false
         Nics      = @(
-            @{ Attach = 'nat';   Type = '82540EM'; Pf = @('ssh,tcp,127.0.0.1,2222,,22') },
-            @{ Attach = 'intnet'; IntNet = 'intnet-lab-srv'; Type = '82540EM' },
-            @{ Attach = 'intnet'; IntNet = 'intnet-lab-it';  Type = '82540EM' },
-            @{ Attach = 'intnet'; IntNet = 'intnet-lab-ops'; Type = '82540EM' }
+            @{ Attach = 'nat';   Type = '82540EM'; MacAddress = '080027CD40F7'; Pf = @('ssh,tcp,127.0.0.1,2222,,22') },
+            @{ Attach = 'intnet'; IntNet = 'intnet-lab-srv'; Type = '82540EM'; MacAddress = '0800275B8ACC' },
+            @{ Attach = 'intnet'; IntNet = 'intnet-lab-it';  Type = '82540EM'; MacAddress = '0800270DECF0' },
+            @{ Attach = 'intnet'; IntNet = 'intnet-lab-ops'; Type = '82540EM'; MacAddress = '08002738EA19' }
         )
     },
     @{
@@ -202,12 +202,12 @@ foreach ($vm in $Specs) {
         if ($nic.Attach -eq 'nat') {
             # natpf rules are not idempotent - delete 'ssh' first if present
             try { & $VBoxManage modifyvm $name '--natpf1' 'delete' 'ssh' 2>$null | Out-Null } catch {}
-            Invoke-VBox "nic$i nat" @('modifyvm',$name,"--nic$i",'nat',"--nictype$i",$nic.Type)
+            Invoke-VBox "nic$i nat" @('modifyvm',$name,"--nic$i",'nat',"--nictype$i",$nic.Type,"--macaddress$i",$nic.MacAddress)
             foreach ($pf in $nic.Pf) {
                 Invoke-VBox "natpf1 $pf" @('modifyvm',$name,"--natpf1",$pf)
             }
         } else {
-            Invoke-VBox "nic$i intnet" @('modifyvm',$name,"--nic$i",'intnet',"--intnet$i",$nic.IntNet,"--nictype$i",$nic.Type)
+            Invoke-VBox "nic$i intnet" @('modifyvm',$name,"--nic$i",'intnet',"--intnet$i",$nic.IntNet,"--nictype$i",$nic.Type,"--macaddress$i",$nic.MacAddress)
         }
     }
 }

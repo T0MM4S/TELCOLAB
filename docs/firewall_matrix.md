@@ -42,7 +42,7 @@ agents are active-only, so no inbound 10050 is needed anywhere.
 | 1 | IT → SRV 10.10.10.0/24 | any | accept | — | full AD/admin path |
 | 2 | OPS → SRV | UDP 53,67,123,88,464 + TCP 53,88,135,389,445,636,3268,3269 + UDP 389 + TCP+UDP RPC | accept | — | domain join/auth/GPO only |
 | 3 | IT/OPS → SRV .11/.12 | UDP 67 | accept | — | unicast DHCP lease renewals |
-| 4 | OPS → SRV | TCP 22,80,443,3389,5985,5986,10050,10051 | **deny** | `fw-ops-srv-mgmt` | call-center can't RDP/SSH/WMI/Zabbix DCs |
+| 4 | OPS → SRV | TCP 22,80,443,3389,5985,5986,10050,10051 | **deny** | `fw-ops-srv-mgmt` | call-center can't RDP/SSH/WinRM/Zabbix DCs (WMI/RPC allowed per row 2) |
 | 5 | OPS → WAN | any | **deny** | `fw-ops-wan` | locked-down segment, no internet |
 | 6 | OPS → IT | any | **deny** | `fw-ops-it` | lateral isolation |
 | 7 | SRV → WAN | TCP 80,443; UDP 53,123; to 1.1.1.1/8.8.8.8 | accept | — | updates/repos/NTP |
