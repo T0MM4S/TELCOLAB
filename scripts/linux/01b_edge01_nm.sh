@@ -156,7 +156,9 @@ table ip nat {
   }
 }
 EOF
-nft -c -f /etc/nftables.conf && systemctl enable --now nftables
+nft -c -f /etc/nftables.conf
+systemctl enable --now nftables
+systemctl reload nftables
 
 # ---------------------------------------------------------------------------
 # 5. chrony - lab NTP server (drop-in, do NOT overwrite chrony.conf)
@@ -176,7 +178,8 @@ if ! grep -qE '^\s*confdir\s+/etc/chrony/conf\.d' /etc/chrony/chrony.conf; then
   echo 'confdir /etc/chrony/conf.d' >> /etc/chrony/chrony.conf
   echo "restored 'confdir /etc/chrony/conf.d' in chrony.conf"
 fi
-systemctl restart chrony && systemctl enable chrony
+systemctl restart chrony
+systemctl enable chrony
 
 # ---------------------------------------------------------------------------
 # 6. dnsmasq - split-horizon DNS forwarder (no DHCP)
@@ -251,7 +254,8 @@ dhcp-relay=10.10.10.12,10.10.20.1
 dhcp-relay=10.10.10.11,10.10.30.1
 dhcp-relay=10.10.10.12,10.10.30.1
 EOF
-  dnsmasq --test && systemctl restart dnsmasq
+  dnsmasq --test
+systemctl restart dnsmasq
   echo "WARN: using dnsmasq dhcp-relay fallback - VERIFY lease flow on live lab"
 fi
 
