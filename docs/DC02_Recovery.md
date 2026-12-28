@@ -43,7 +43,6 @@ ntdsutil
 metadata cleanup
 connections
 connect to server DC01.ad.telcolab.internal
-set dns to DC01.ad.telcolab.internal
 quit
 select operation target
 list sites
@@ -65,7 +64,6 @@ ntdsutil
 metadata cleanup
 connections
 connect to server DC01.ad.telcolab.internal
-set dns to DC01.ad.telcolab.internal
 quit
 select operation target
 list sites

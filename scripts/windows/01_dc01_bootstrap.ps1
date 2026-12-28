@@ -189,7 +189,8 @@ if ($Phase -eq 'PostPromote') {
     }
 
     # DNS name protection (prevent DHCP from registering names owned by other entities)
-    Set-DhcpServerv4DnsSetting -NameProtection $true -Force
+    Set-DhcpServerv4DnsSetting -NameProtection $true
+    Set-ItemProperty -Path $dhcpKey -Name ConfigurationState -Value 2 -Type DWord
     Write-Host 'DHCP DNS name protection enabled'
 
     # --- OU tree ---

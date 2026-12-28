@@ -58,7 +58,7 @@ server {
 Zabbix agents support pre-shared key (PSK) encryption for secure communication.
 Configure PSK on both server and agent:
 
-**On Zabbix server (Administration → Hosts → Agent interface → Encryption tab):**
+**On Zabbix server (Data collection → Hosts → Agent interface → Encryption tab):**
 - Set `PSK identity` and `PSK` values in the Encryption tab
 
 **On Windows agents (DC01, DC02):**
@@ -75,7 +75,8 @@ Generate PSK on Windows:
 ```powershell
 $bytes = New-Object byte[] 32
 [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
-[System.IO.File]::WriteAllText('C:\Program Files\Zabbix Agent 2\psk.key', [System.BitConverter]::ToString($bytes) -replace '-','')
+$hex = [System.BitConverter]::ToString($bytes) -replace '-',''
+[System.IO.File]::WriteAllText('C:\Program Files\Zabbix Agent 2\psk.key', $hex)
 ```
 
 ## Current Lab Configuration

@@ -73,38 +73,7 @@ IT/OPS (discover is 0.0.0.0), UDP 67 from .11/.12 on SRV.
 
 ## Windows Firewall additions (on DCs, via 01/02/04 scripts)
 
-## Proposed DC host firewall rules (WMI restriction - UNTESTED)
-
-The forward chain allows OPS → SRV TCP 135, 445, 49152-65535 (RPC) for domain
-join and GPO processing. Domain clients require RPC for AD functionality, so
-blocking these ports would break domain operations.
-
-If WMI-specific restriction is desired, target WMI by its service UUID rather
-than port numbers. This approach is **untested** and should be validated in
-the lab before deployment:
-
-```powershell
-# UNTESTED: Block WMI by service UUID from OPS subnet
-# WMI uses TCP 135 for initial connection, then dynamic RPC ports
-# This rule targets the WMI service specifically
-New-NetFirewallRule -DisplayName 'TelcoLab-Block-WMI-OPS' `
-    -Direction Inbound -Action Block `
-    -Protocol TCP -LocalPort 135 `
-    -RemoteAddress 10.10.30.0/24 `
-    -Profile Domain `
-    -Service WMI `
-    -ErrorAction SilentlyContinue
-
-# Allow WMI from IT subnet (admin access)
-New-NetFirewallRule -DisplayName 'TelcoLab-Allow-WMI-IT' `
-    -Direction Inbound -Action Allow `
-    -Protocol TCP -LocalPort 135 `
-    -RemoteAddress 10.10.20.0/24 `
-    -Profile Domain `
-    -Service WMI `
-    -ErrorAction SilentlyContinue
-```
-
-**Warning:** The `-Service WMI` parameter may not be available on all Windows
-versions. Test in the lab before using in production. Domain join, GPO
-processing, and DNS/DHCP require RPC and must not be blocked.
+- `TelcoLab-ICMP-Echo`: ICMPv4 echo from 10.10.0.0/16 (Server Core blocks ping by default)
+- `GPO-Sec-Firewall-DC`: ICMPv4 echo from 10.10.0.0/16 via GPO (domain-managed)
+- Zabbix agent2 on DCs runs **active checks only** (`ServerActive=10.10.10.1`,
+  no `Server=` line, no `StartAgents`) → no inbound 10050 needed.
