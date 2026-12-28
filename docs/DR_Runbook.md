@@ -20,13 +20,14 @@ Manual variant for a real OU (e.g. `OU=CallCenter` with 25 users):
 ```powershell
 Enable-ADOptionalFeature 'Recycle Bin Feature' -Scope ForestOrConfigurationSet `
   -Target (Get-ADForest).Name -Confirm:$false
+Set-ADOrganizationalUnit -Identity 'OU=CallCenter,OU=Users,OU=TelcoLab,DC=ad,DC=telcolab,DC=internal' -ProtectedFromAccidentalDeletion $false
 
 Remove-ADOrganizationalUnit -Identity 'OU=CallCenter,OU=Users,OU=TelcoLab,DC=ad,DC=telcolab,DC=internal' -Recursive
 
-Get-ADObject -IncludeDeletedObjects -Filter * `
+Get-ADObject -IncludeDeletedObjects -Filter * -Properties LastKnownParent `
   -SearchBase (Get-ADDomain).DeletedObjectsContainer |
   Where-Object {$_.LastKnownParent -like '*OU=CallCenter*' -or $_.Name -like 'CallCenter*'} |
-  Sort-Object LastKnownParent.Length | Format-List Name,LastKnownParent
+  Sort-Object { $_.LastKnownParent.Length } | Format-List Name,LastKnownParent
 
 # Restore parents (OUs) first, then re-query and restore children:
 Restore-ADObject -Identity <deleted-OU-GUID> -Confirm:$false
