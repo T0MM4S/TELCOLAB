@@ -56,10 +56,10 @@ $Specs = @(
         EFI       = $false
         TPM       = $false
         Nics      = @(
-            @{ Attach = 'nat';   Type = '82540EM'; MacAddress = '08:00:27:cd:40:f7'; Pf = @('ssh,tcp,127.0.0.1,2222,,22') },
-            @{ Attach = 'intnet'; IntNet = 'intnet-lab-srv'; Type = '82540EM'; MacAddress = '08:00:27:5b:8a:cc' },
-            @{ Attach = 'intnet'; IntNet = 'intnet-lab-it';  Type = '82540EM'; MacAddress = '08:00:27:0d:ec:f0' },
-            @{ Attach = 'intnet'; IntNet = 'intnet-lab-ops'; Type = '82540EM'; MacAddress = '08:00:27:38:ea:19' }
+            @{ Attach = 'nat';   Type = '82540EM'; MacAddress = '080027CD40F7'; Pf = @('ssh,tcp,127.0.0.1,2222,,22') },
+            @{ Attach = 'intnet'; IntNet = 'intnet-lab-srv'; Type = '82540EM'; MacAddress = '0800275B8ACC' },
+            @{ Attach = 'intnet'; IntNet = 'intnet-lab-it';  Type = '82540EM'; MacAddress = '0800270DECF0' },
+            @{ Attach = 'intnet'; IntNet = 'intnet-lab-ops'; Type = '82540EM'; MacAddress = '08002738EA19' }
         )
     },
     @{
