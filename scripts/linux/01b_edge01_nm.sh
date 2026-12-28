@@ -42,7 +42,7 @@ if [ -z "$SRV_IF" ]; then
   done
   echo "SRV fallback -> $SRV_IF"
 fi
-for v in $WAN_IF $SRV_IF $IT_IF $OPS_IF; do
+for v in "$WAN_IF" "$SRV_IF" "$IT_IF" "$OPS_IF"; do
   [ -n "$v" ] || { echo "FATAL: interface detection failed"; exit 1; }
 done
 
