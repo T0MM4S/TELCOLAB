@@ -10,8 +10,12 @@
   Refuses to run -DeleteFolder unless the lab root folder is literally named
   'TelcoLab' - a guard against pointing at the wrong directory.
 
+  Honors -WhatIf via SupportsShouldProcess: all VM-changing and file-deleting
+  actions are wrapped in $PSCmdlet.ShouldProcess(...).
+
 .EXAMPLE
   .\teardown_lab.ps1                 # remove VMs, keep scripts/docs/ISOs
+  .\teardown_lab.ps1 -WhatIf          # preview actions without executing
   .\teardown_lab.ps1 -DeleteFolder   # nuclear: remove everything under TelcoLab
 #>
 [CmdletBinding(SupportsShouldProcess)]
@@ -37,26 +41,36 @@ foreach ($v in $LabVMs) {
     # poweroff if running
     $running = & $VBoxManage list runningvms | Select-String -SimpleMatch "`"$v`""
     if ($running) {
-        Write-Host ">> poweroff $v"
-        & $VBoxManage controlvm $v poweroff
-        Start-Sleep -Seconds 3
+        if ($PSCmdlet.ShouldProcess($v, 'poweroff')) {
+            Write-Host ">> poweroff $v"
+            & $VBoxManage controlvm $v poweroff
+            Start-Sleep -Seconds 3
+        }
     }
-    Write-Host ">> unregister $v --delete"
-    & $VBoxManage unregistervm $v --delete
-    if ($LASTEXITCODE -ne 0) { throw "unregistervm $v failed ($LASTEXITCODE)" }
+    if ($PSCmdlet.ShouldProcess($v, 'unregister --delete')) {
+        Write-Host ">> unregister $v --delete"
+        & $VBoxManage unregistervm $v --delete
+        if ($LASTEXITCODE -ne 0) { throw "unregistervm $v failed ($LASTEXITCODE)" }
+    }
 }
 
 if ($DeleteISOs) {
     $isoDir = Join-Path $LabRoot 'isos'
-    if (Test-Path $isoDir) { Remove-Item "$isoDir\*" -Force; Write-Host "ISOs deleted" }
+    if (Test-Path $isoDir) {
+        if ($PSCmdlet.ShouldProcess($isoDir, 'delete ISOs')) {
+            Remove-Item "$isoDir\*" -Force
+            Write-Host "ISOs deleted"
+        }
+    }
 }
 
 if ($DeleteFolder) {
     $ans = Read-Host "Delete ENTIRE lab folder $LabRoot ? (type DELETE)"
     if ($ans -eq 'DELETE') {
-        # unregister already done above; remove folder tree
-        Remove-Item $LabRoot -Recurse -Force
-        Write-Host "Lab folder removed."
+        if ($PSCmdlet.ShouldProcess($LabRoot, 'remove lab folder')) {
+            Remove-Item $LabRoot -Recurse -Force
+            Write-Host "Lab folder removed."
+        }
     } else { Write-Host "Folder kept." }
 }
 
