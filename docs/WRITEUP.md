@@ -35,7 +35,6 @@ DHCP was then set up in hot standby, with DC01 active.
 
 A PowerShell script created 82 users, the organisational units and role groups. It had several bugs: group and user objects not returned after creation, a text-trimming error and a wrong account name in the file permissions. Permissions were repaired by hand, including a mistake of my own where the IT group ended up on other departments' folders.
 
-![Users created](../evidence/03_user_onboarding.png)
 
 ## 4. Group Policy and LAPS
 
