@@ -243,7 +243,7 @@ EOF
   systemctl restart isc-dhcp-relay 2>/dev/null || \
     echo "relay idle until DCs exist (expected)"
 else
-  # Fallback: dnsmasq pure-relay. VERIFY-ON-LIVE-OS: dnsmasq relay-only
+  # Fallback: dnsmasq pure-relay. NOTE: dnsmasq relay-only
   # operation still wants a dhcp-range for each relayed subnet on some
   # builds - test with 'dnsmasq --test' after enabling.
   cat >> /etc/dnsmasq.d/telcolab.conf <<EOF
