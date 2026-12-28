@@ -142,7 +142,7 @@ Set-GPRegistryValue -Name $g.DisplayName -Key 'HKCU\Software\Microsoft\Windows\C
 Set-GPRegistryValue -Name $g.DisplayName -Key 'HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer' `
     -ValueName 'NoControlPanel' -Type DWord -Value 1 | Out-Null
 # Secure screen lock after 300 s idle
-$desk = 'HKCU\Control Panel\Desktop'
+$desk = 'HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop'
 Set-GPRegistryValue -Name $g.DisplayName -Key $desk -ValueName 'ScreenSaveActive' -Type String -Value '1' | Out-Null
 Set-GPRegistryValue -Name $g.DisplayName -Key $desk -ValueName 'ScreenSaverIsSecure' -Type String -Value '1' | Out-Null
 Set-GPRegistryValue -Name $g.DisplayName -Key $desk -ValueName 'ScreenSaveTimeOut' -Type String -Value '300' | Out-Null
