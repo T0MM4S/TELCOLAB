@@ -97,7 +97,7 @@ With DC02 shut down, restarting DHCP on DC01 left failover in `Startup`, and the
 
 - [Zabbix Security](Zabbix_Security.md) - Web UI password, TLS, and PSK configuration
 - [DC02 Recovery](DC02_Recovery.md) - Procedure for recovering a crashed domain controller
-- [Firewall Matrix](firewall_matrix.md) - EDGE01 nftables rules and proposed DC host firewall rules
+- [Firewall Matrix](firewall_matrix.md) - EDGE01 nftables rules and Windows Firewall additions
 
 ## What I learned
 

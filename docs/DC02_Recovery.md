@@ -30,7 +30,7 @@ Set-DnsClientServerAddress -InterfaceIndex $adapter.ifIndex -ServerAddresses ('1
 
 # Remove DHCP failover relationship (if still present)
 Get-DhcpServerv4Failover -ErrorAction SilentlyContinue |
-    Where-Object { $_.PartnerServer.IPAddress -eq '10.10.10.12' } |
+    Where-Object { $_.PartnerServer -like '*DC02*' -or $_.PartnerServer -eq '10.10.10.12' } |
     Remove-DhcpServerv4Failover -Force -ErrorAction SilentlyContinue
 ```
 
@@ -84,7 +84,7 @@ On DC01, ensure DHCP scopes no longer reference DC02:
 Get-DhcpServerv4Failover
 
 # If DC02 still appears, remove it
-Get-DhcpServerv4Failover | Where-Object { $_.PartnerServer.IPAddress -eq '10.10.10.12' } |
+Get-DhcpServerv4Failover | Where-Object { $_.PartnerServer -like '*DC02*' -or $_.PartnerServer -eq '10.10.10.12' } |
     Remove-DhcpServerv4Failover -Force
 ```
 
@@ -115,15 +115,14 @@ If DC02's NTDS is unrecoverable:
 
 1. In VirtualBox, delete or reset DC02 VM to a clean Windows Server state
 2. Reinstall Windows Server with the same hostname `DC02`
-3. Join to domain `ad.telcolab.internal` using DC01 credentials
-4. Run pre-join: `02_dc02_replica.ps1 -Phase PreJoin`
-5. Promote to domain controller: `02_dc02_replica.ps1 -Phase Promote`
-6. Run post-promotion steps: `02_dc02_replica.ps1 -Phase Post`
-7. Re-establish DHCP failover if desired (optional for lab)
-8. Update EDGE01 dnsmasq/relay configs to include DC02 again
-9. Update DC01 DNS to re-add DC02 records (automatic after promotion)
-
+3. Run pre-join: `02_dc02_replica.ps1 -Phase PreJoin`
+4. Promote to domain controller: `02_dc02_replica.ps1 -Phase Promote`
+5. Run post-promotion steps: `02_dc02_replica.ps1 -Phase Post`
+6. Re-establish DHCP failover if desired (optional for lab)
+7. Update EDGE01 dnsmasq/relay configs to include DC02 again
+8. Update DC01 DNS to re-add DC02 records (automatic after promotion)
 ## Step 6: Verification
+
 
 After recovery, verify on DC01:
 
@@ -153,7 +152,7 @@ sudo systemctl status isc-dhcp-relay
 
 ## Notes
 
-- The lab handoff indicates DC02 crashed with a directory database error
+- During the lab build, DC02 crashed with a directory database error
   (`0xc00002e2`-like) and was not rebuilt during initial documentation
 - This procedure is documented for completeness but has not been executed
   in the current lab state

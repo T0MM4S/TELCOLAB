@@ -20,8 +20,7 @@ To enable HTTPS for the Zabbix web interface on EDGE01 (nginx):
 
 1. Obtain or generate a TLS certificate (self-signed for lab, CA-signed for production)
 2. Configure nginx on EDGE01 to serve HTTPS on port 443
-3. Update `zabbix.conf.php` to use HTTPS URLs
-4. Redirect HTTP to HTTPS
+3. Redirect HTTP to HTTPS
 
 Example nginx configuration:
 
@@ -39,7 +38,7 @@ server {
     }
 
     location ~ \.php$ {
-        fastcgi_pass unix:/run/php/php-fpm.sock;
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
         fastcgi_index index.php;
         fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
         include fastcgi_params;

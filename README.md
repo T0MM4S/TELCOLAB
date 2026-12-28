@@ -144,7 +144,7 @@ Still open:
 
 - **DC02 is offline** (blue screen on boot, `0xc00002e2`-class directory
   database error; root cause not established). Not rebuilt. DC01 is the only
-  working DC; its stale records remain in AD.
+  working DC; DC02's stale records remain in AD.
 - **DHCP failover not currently configured** — relationships were removed on
   DC01 so it can serve scopes alone while DC02 is down.
 - **DR drills not done:** AD Recycle Bin restore, DC01 failover, `wbadmin`
@@ -196,4 +196,6 @@ allowlist of VM names.
 - `docs/DR_Runbook.md` — DR drills with RTO targets
 - `docs/GPO_DriveMaps.md` — GPP drive-map steps (GUI-only item)
 - `docs/Troubleshooting_Log.md` — real errors hit + fixes
+- `docs/DC02_Recovery.md` — procedure for recovering a crashed domain controller
+- `docs/Zabbix_Security.md` — Zabbix web UI password, TLS, and PSK configuration
 - `evidence/` — screenshots backing the write-up

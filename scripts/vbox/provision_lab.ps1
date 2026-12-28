@@ -202,12 +202,16 @@ foreach ($vm in $Specs) {
         if ($nic.Attach -eq 'nat') {
             # natpf rules are not idempotent - delete 'ssh' first if present
             try { & $VBoxManage modifyvm $name '--natpf1' 'delete' 'ssh' 2>$null | Out-Null } catch {}
-            Invoke-VBox "nic$i nat" @('modifyvm',$name,"--nic$i",'nat',"--nictype$i",$nic.Type,"--macaddress$i",$nic.MacAddress)
+            $natArgs = @('modifyvm',$name,"--nic$i",'nat',"--nictype$i",$nic.Type)
+            if ($nic.MacAddress) { $natArgs += "--macaddress$i"; $natArgs += $nic.MacAddress }
+            Invoke-VBox "nic$i nat" $natArgs
             foreach ($pf in $nic.Pf) {
                 Invoke-VBox "natpf1 $pf" @('modifyvm',$name,"--natpf1",$pf)
             }
         } else {
-            Invoke-VBox "nic$i intnet" @('modifyvm',$name,"--nic$i",'intnet',"--intnet$i",$nic.IntNet,"--nictype$i",$nic.Type,"--macaddress$i",$nic.MacAddress)
+            $intArgs = @('modifyvm',$name,"--nic$i",'intnet',"--intnet$i",$nic.IntNet,"--nictype$i",$nic.Type)
+            if ($nic.MacAddress) { $intArgs += "--macaddress$i"; $intArgs += $nic.MacAddress }
+            Invoke-VBox "nic$i intnet" $intArgs
         }
     }
 }
