@@ -3,7 +3,6 @@
 This procedure documents how to recover DC02 after a crash (e.g., blue screen
 `0xc00002e2` with directory database failure). Do not execute automatically;
 follow steps manually and verify each stage.
-
 ## Pre-requisites
 
 - DC01 is operational and is the sole domain controller
@@ -25,6 +24,10 @@ Get-DnsServerResourceRecord -ZoneName 'ad.telcolab.internal' -RRType SRV |
     Where-Object { $_.RecordData.DomainName -like '*DC02*' } |
     Remove-DnsServerResourceRecord -Force
 
+# Fix DC01 adapter DNS (remove 10.10.10.12, use only 127.0.0.1)
+$adapter = Get-NetAdapter | Where-Object { $_.Status -eq 'Up' -and $_.InterfaceDescription -notlike '*Virtual*' } | Select-Object -First 1
+Set-DnsClientServerAddress -InterfaceIndex $adapter.ifIndex -ServerAddresses ('127.0.0.1')
+
 # Remove DHCP failover relationship (if still present)
 Get-DhcpServerv4Failover -ErrorAction SilentlyContinue |
     Where-Object { $_.PartnerServer.IPAddress -eq '10.10.10.12' } |
@@ -40,6 +43,7 @@ ntdsutil
 metadata cleanup
 connections
 connect to server DC01.ad.telcolab.internal
+set dns to DC01.ad.telcolab.internal
 quit
 select operation target
 list sites
@@ -47,7 +51,7 @@ select site 0
 list domains in site
 select domain 0
 list servers in domain
-select server 1  # identify DC02 by name
+select server <number>  # identify DC02 by name from the list
 quit
 remove selected server
 quit
@@ -61,6 +65,7 @@ ntdsutil
 metadata cleanup
 connections
 connect to server DC01.ad.telcolab.internal
+set dns to DC01.ad.telcolab.internal
 quit
 select operation target
 list sites
@@ -113,11 +118,12 @@ If DC02's NTDS is unrecoverable:
 1. In VirtualBox, delete or reset DC02 VM to a clean Windows Server state
 2. Reinstall Windows Server with the same hostname `DC02`
 3. Join to domain `ad.telcolab.internal` using DC01 credentials
-4. Promote to domain controller using `02_dc02_replica.ps1 -Phase Promote`
-5. Run post-promotion steps: `02_dc02_replica.ps1 -Phase Post`
-6. Re-establish DHCP failover if desired (optional for lab)
-7. Update EDGE01 dnsmasq/relay configs to include DC02 again
-8. Update DC01 DNS to re-add DC02 records (automatic after promotion)
+4. Run pre-join: `02_dc02_replica.ps1 -Phase PreJoin`
+5. Promote to domain controller: `02_dc02_replica.ps1 -Phase Promote`
+6. Run post-promotion steps: `02_dc02_replica.ps1 -Phase Post`
+7. Re-establish DHCP failover if desired (optional for lab)
+8. Update EDGE01 dnsmasq/relay configs to include DC02 again
+9. Update DC01 DNS to re-add DC02 records (automatic after promotion)
 
 ## Step 6: Verification
 
