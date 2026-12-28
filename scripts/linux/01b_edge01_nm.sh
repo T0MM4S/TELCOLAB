@@ -99,7 +99,7 @@ sysctl net.ipv4.ip_forward
 # 4. nftables - NAT + ACL matrix
 # ---------------------------------------------------------------------------
 log "4. nftables"
-cat > /etc/nftables.conf <<EOF
+cat > /tmp/nftables.conf.new <<EOF
 #!/usr/sbin/nft -f
 flush ruleset
 table inet filter {
@@ -156,7 +156,7 @@ table ip nat {
   }
 }
 EOF
-nft -c -f /etc/nftables.conf
+nft -c -f /tmp/nftables.conf.new && mv /tmp/nftables.conf.new /etc/nftables.conf
 systemctl enable --now nftables
 systemctl reload nftables
 
