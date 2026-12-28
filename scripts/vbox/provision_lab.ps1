@@ -10,7 +10,7 @@
   Lab design: 3 x intnet (srv/it/ops) + NAT only on EDGE01 nic1.
   Stay on ONE VirtualBox minor version - 7.1 and 7.2 saved states and
   snapshots are incompatible; do not upgrade mid-build.
-  All guests: 2048 MB RAM (user decision; bump WIN-CL01 to 4096 if it thrashes).
+  All guests: 2048 MB RAM (tune per workload; bump WIN-CL01 to 4096 if it thrashes).
 
 .PARAMETER LabRoot
   Root folder for the lab. Default: <script>\..\.. i.e. TelcoLab\
