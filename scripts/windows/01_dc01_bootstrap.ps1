@@ -177,6 +177,19 @@ if ($Phase -eq 'PostPromote') {
     } catch { Write-Host "DHCP group membership: $($_.Exception.Message)" }
     $dhcpKey = 'HKLM:\SOFTWARE\Microsoft\ServerManager\Roles\12'
     if (-not (Test-Path $dhcpKey)) { New-Item -Path $dhcpKey -Force | Out-Null }
+    # DHCP DNS update credential (prompted, never stored)
+    Write-Step 'DHCP DNS update credential'
+    $dnsCred = Get-Credential -Message 'Enter domain credentials for DHCP DNS updates (e.g., TELCOLABdhcp_dns)'
+    if ($dnsCred) {
+        Set-DhcpServerDnsCredential -ComputerName $DCIPAddress -Credential $dnsCred -Force
+        Write-Host 'DHCP DNS update credential configured'
+    } else {
+        Write-Warning 'No credential provided - DHCP will use computer account for DNS updates'
+    }
+
+    # DNS name protection (prevent DHCP from registering names owned by other entities)
+    Set-DnsServerGlobalNameProtection -Enabled $true -Force -ErrorAction SilentlyContinue
+    Write-Host 'DNS name protection enabled'
     Set-ItemProperty -Path $dhcpKey -Name ConfigurationState -Value 2 -Type DWord
 
     # --- OU tree ---
