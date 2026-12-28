@@ -23,7 +23,7 @@
   Print the VBoxManage commands without executing.
 
 .EXAMPLE
-  .\provision_lab.ps1 -LabRoot C:\Users\SettingsPC\Desktop\SysAdmin\TelcoLab
+  .\provision_lab.ps1 -LabRoot C:\TelcoLab
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
